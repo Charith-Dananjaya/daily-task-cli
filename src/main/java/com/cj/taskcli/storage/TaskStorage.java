@@ -6,7 +6,12 @@ import java.util.*;
 
 public class TaskStorage {
 
-    private HashMap<UUID,Task> taskMap = new HashMap<>();
+
+    private final Map<UUID, Task> taskMap;
+
+    public TaskStorage(HashMap<UUID,Task> initialTasks){
+        this.taskMap = initialTasks;
+    }
 
 
     public boolean addTask(Task task){

@@ -1,17 +1,22 @@
 package com.cj.taskcli.task;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.time.LocalDate;
 import java.util.Objects;
 import java.util.UUID;
 
 public class Task {
 
-
-    private String taskName;
-    private boolean isCompleted;
     private UUID id ;
+    private String taskName;
     private LocalDate dueDate;
     private Priority priority;
+    private boolean isCompleted;
+
+
+
 
 
     public Task (String taskName,LocalDate dueDate ,Priority priority){
@@ -20,6 +25,19 @@ public class Task {
         this.priority = Objects.requireNonNull(priority);
         this.id =  UUID.randomUUID();
         this.isCompleted = false;
+
+    }
+
+    @JsonCreator
+    public Task(@JsonProperty("id") UUID id, @JsonProperty("taskName")String taskName,
+                @JsonProperty("dueDate")LocalDate dueDate, @JsonProperty("priority") Priority priority, @JsonProperty("completed")boolean isCompleted) {
+        this.id = Objects.requireNonNull(id);
+        this.taskName = Objects.requireNonNull(taskName);
+        this.dueDate = Objects.requireNonNull(dueDate);
+        this.priority = Objects.requireNonNull(priority);
+        this.isCompleted = isCompleted;
+
+
 
     }
 
@@ -71,6 +89,14 @@ public class Task {
     @Override
     public int hashCode() {
         return id.hashCode();
+    }
+
+
+    @Override
+    public String toString(){
+
+        return "Id: %s, Name: %s, Due Date: %s, Priority: %s, Completed: %s".formatted(this.id, this.taskName , this.dueDate, this.priority , this.isCompleted);
+
     }
 
 }
